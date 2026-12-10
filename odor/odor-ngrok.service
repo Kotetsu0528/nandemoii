@@ -1,0 +1,14 @@
+[Unit]
+Description=ngrok tunnel for odor sensor (port 8080)
+After=network-online.target odor-sensor.service
+Wants=network-online.target
+
+[Service]
+User=pai
+# ngrok の場所とドメインは自分の環境に合わせて書き換える（which ngrok で場所を確認）
+ExecStart=/usr/local/bin/ngrok http --url=your-ngrok-domain.invalid 8080 --log=stdout
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

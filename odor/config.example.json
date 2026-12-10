@@ -1,0 +1,13 @@
+{
+  "phases": [
+    ["purge", 15, true],
+    ["baseline", 6, false],
+    ["blow", 4, true],
+    ["hold", 15, false],
+    ["recover", 20, true]
+  ],
+  "min_delta_rh": 3.0,
+  "max_baseline_cv": 0.05,
+  "warmup_s": 1200,
+  "min_confidence": 0.5
+}

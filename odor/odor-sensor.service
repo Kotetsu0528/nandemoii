@@ -1,0 +1,15 @@
+[Unit]
+Description=Odor sensor server (BME688)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=pai
+WorkingDirectory=/home/pai/odor
+ExecStart=/home/pai/sensor_env/bin/python3 /home/pai/odor/server.py
+Restart=on-failure
+RestartSec=5
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target
